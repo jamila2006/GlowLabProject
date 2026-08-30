@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<main class="container">
+    <section class="hero">
+        <div class="hero-text">
+            <h1 class="hero-title" data-i18n="heroTitle">Unlock Your Skin's Natural Radiance</h1>
+            <p class="hero-p" data-i18n="heroSubtitle">GlowLab brings you organic formulations and aesthetic velvet tones designed to elevate your daily routine.</p>
+            <div style="display:flex; gap:16px;">
+                <a href="/Home/Shop" class="btn-primary" style="padding:14px 32px;" data-i18n="shopNow">Shop Collection</a>
+                <a href="/Home/SkinQuiz" class="btn-outline" style="padding:14px 28px;" data-i18n="takeQuiz">✨ Take Skin Quiz</a>
+            </div>
+        </div>
+        <div class="hero-img-wrap">
+            <img src="~/images/hero-cosmetics.jpg" class="hero-img" alt="GlowLab Luxury Soft Care">
+        </div>
+    </section>
+
+    <div class="section-header">
+        <div>
+            <h2 class="section-title" data-i18n="categoriesTitle">Curated Collections</h2>
+            <p class="section-subtitle" data-i18n="categoriesSub">Minimalist skincare & cosmetics tailored for your natural glow</p>
+        </div>
+    </div>
+
+    <div class="editorial-categories">
+        <a href="/Home/Shop?cat=face-care" class="cat-tile large-tile">
+            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80" class="cat-tile-img" alt="Face Care">
+            <div class="cat-tile-overlay">
+                <div class="cat-tile-title">Face Care Rituals</div>
+                <div class="cat-tile-sub">Serums, Cleansers & Hydrating Oils</div>
+            </div>
+        </a>
+
+        <a href="/Home/Shop?cat=makeup" class="cat-tile">
+            <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80" class="cat-tile-img" alt="Makeup">
+            <div class="cat-tile-overlay">
+                <div class="cat-tile-title">Velvet Makeup</div>
+                <div class="cat-tile-sub">Lipsticks & Satin Foundations</div>
+            </div>
+        </a>
+
+        <div class="cat-tile solid-accent">
+            <div style="font-size:2.2rem; margin-bottom:10px; color:var(--accent-color);">✨</div>
+            <div style="font-family:var(--font-serif); font-size:1.4rem; font-weight:600; margin-bottom:6px;">100% Organic</div>
+            <p style="font-size:0.82rem; opacity:0.8; max-width:180px;">Dermatologically tested formulations for delicate skin.</p>
+        </div>
+
+        <a href="/Home/Shop?cat=body-care" class="cat-tile">
+            <img src="https://images.unsplash.com/photo-1608248597261-83325803d46f?auto=format&fit=crop&w=600&q=80" class="cat-tile-img" alt="Body Care">
+            <div class="cat-tile-overlay">
+                <div class="cat-tile-title">Body Care</div>
+                <div class="cat-tile-sub">Nourishing Shea & Butters</div>
+            </div>
+        </a>
+
+        <a href="/Home/Shop?cat=hair-care" class="cat-tile">
+            <img src="https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=600&q=80" class="cat-tile-img" alt="Hair Care">
+            <div class="cat-tile-overlay">
+                <div class="cat-tile-title">Hair Care</div>
+                <div class="cat-tile-sub">Botanical Repair Masks</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- BEST SELLERS CAROUSEL SECTION -->
+    <div class="section-header">
+        <div>
+            <h2 class="section-title" data-i18n="bestSellersTitle">Best Sellers</h2>
+            <p class="section-subtitle" data-i18n="bestSellersSub">Explore our most loved skincare & cosmetic essentials</p>
+        </div>
+    </div>
+
+    <div class="carousel-relative-container">
+        <button class="side-nav-arrow prev disabled" id="bestseller-prev-btn" onclick="moveCarousel(-1)" title="Previous Products">
+            <svg viewBox="0 0 24 24" class="svg-icon"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" /></svg>
+        </button>
+
+        <div class="carousel-wrapper">
+            <div class="carousel-track" id="bestseller-carousel-track"></div>
+        </div>
+
+        <button class="side-nav-arrow next" id="bestseller-next-btn" onclick="moveCarousel(1)" title="Next Products">
+            <svg viewBox="0 0 24 24" class="svg-icon"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" /></svg>
+        </button>
+    </div>
+
+    <div class="quiz-banner">
+        <div>
+            <h2 style="font-family:var(--font-serif); font-size:2.2rem; margin-bottom:10px;" data-i18n="quizBannerTitle">Not Sure What Your Skin Needs?</h2>
+            <p style="color:#D5CFCA;" data-i18n="quizBannerSub">Complete our 2-minute Smart Quiz to get your custom skincare routine.</p>
+        </div>
+        <a href="/Home/SkinQuiz" class="btn-primary" style="background-color:white; color:var(--primary-color);" data-i18n="startQuiz">Start Quiz &rarr;</a>
+    </div>
+
+    <div class="section-header">
+        <div>
+            <h2 class="section-title" data-i18n="trendingTitle">Trending Now</h2>
+            <p class="section-subtitle" data-i18n="trendingSub">Top products everyone is talking about this week</p>
+        </div>
+    </div>
+    <div class="product-grid" id="loved-products-grid"></div>
+</main>

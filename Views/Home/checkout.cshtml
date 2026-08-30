@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<main class="container" style="max-width:700px; background:white; padding:40px; border-radius:var(--radius-md); margin-top:30px;">
+    <h1 style="font-family:var(--font-serif); margin-bottom:20px;">Checkout Details</h1>
+    <form onsubmit="event.preventDefault(); alert('Order placed successfully! Tracking ID: GL-9482'); window.location.href='/Home/TrackOrder';">
+        <div style="margin-bottom:15px;"><label>Full Name</label><input type="text" required style="width:100%; padding:10px; margin-top:5px; border:1px solid var(--soft-border);"></div>
+        <div style="margin-bottom:15px;"><label>Shipping Address</label><input type="text" required style="width:100%; padding:10px; margin-top:5px; border:1px solid var(--soft-border);"></div>
+        <div style="margin-bottom:15px;"><label>Phone Number</label><input type="tel" required style="width:100%; padding:10px; margin-top:5px; border:1px solid var(--soft-border);"></div>
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center; margin-top:15px;">Complete Order</button>
+    </form>
+</main>

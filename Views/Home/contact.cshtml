@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<main class="container" style="max-width:600px; background:white; padding:40px; border-radius:var(--radius-md); margin-top:30px;">
+    <h1 style="font-family:var(--font-serif); margin-bottom:20px;">Contact Us</h1>
+    <form onsubmit="event.preventDefault(); showToast('Your message has been sent!', '✉️');">
+        <div style="margin-bottom:15px;"><label>Your Name</label><input type="text" required style="width:100%; padding:10px; margin-top:5px; border:1px solid var(--soft-border);"></div>
+        <div style="margin-bottom:15px;"><label>Your Message</label><textarea rows="4" required style="width:100%; padding:10px; margin-top:5px; border:1px solid var(--soft-border);"></textarea></div>
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">Send Message</button>
+    </form>
+</main>

@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowLab | Luxury Minimalist Cosmetics</title>
+    <link rel="stylesheet" href="~/css/global.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+            .hero {
+                background: linear-gradient(120deg, #FAF7F4 0%, #F1E7DE 100%);
+                padding: 50px 40px;
+                border-radius: var(--radius-lg);
+                margin: 20px auto 50px;
+                max-width: 1280px;
+                display: flex;
+                align-items: center;
+                gap: 40px;
+                border: 1px solid var(--soft-border);
+            }
+
+            .hero-text {
+                flex: 1.2;
+            }
+
+            .hero-title {
+                font-family: var(--font-serif);
+                font-size: 3rem;
+                line-height: 1.15;
+                color: var(--primary-color);
+                margin-bottom: 18px;
+                letter-spacing: -0.5px;
+            }
+
+            .hero-p {
+                font-size: 1.05rem;
+                color: var(--text-muted);
+                margin-bottom: 30px;
+                max-width: 500px;
+                line-height: 1.6;
+            }
+
+            .hero-img-wrap {
+                flex: 0.8;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .hero-img {
+                max-width: 380px;
+                width: 100%;
+                height: 360px;
+                border-radius: var(--radius-md);
+                object-fit: cover;
+                box-shadow: var(--shadow-hover);
+            }
+
+            .quiz-banner {
+                background-color: var(--primary-color);
+                color: white;
+                padding: 45px;
+                border-radius: var(--radius-lg);
+                margin: 60px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <div class="top-bar">
+        <span data-i18n="topBar">Free Express Shipping on Orders Over 50 AZN!</span>
+        <span>Minimalist & Organic Aesthetic Formulations</span>
+    </div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a asp-controller="Home" asp-action="Index" class="brand-logo">Glow<span>Lab</span></a>
+
+            <ul class="nav-menu">
+                <li><a asp-controller="Home" asp-action="Index" class="nav-link" data-i18n="navHome">Home</a></li>
+                <li><a asp-controller="Home" asp-action="Shop" class="nav-link" data-i18n="navShop">Shop</a></li>
+                <li><a asp-controller="Home" asp-action="SkinQuiz" class="nav-link" style="color:var(--accent-color); font-weight:700;" data-i18n="navQuiz">✨ Skin Quiz</a></li>
+                <li><a asp-controller="Home" asp-action="About" class="nav-link" data-i18n="navAbout">About Us</a></li>
+                <li><a asp-controller="Home" asp-action="Contact" class="nav-link" data-i18n="navContact">Contact</a></li>
+            </ul>
+
+            <div class="nav-right-group">
+                <div class="nav-search-wrap">
+                    <svg class="search-icon-svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" /></svg>
+                    <input type="text" class="nav-search-input" data-i18n="searchPlaceholder" placeholder="Search..." onkeydown="if(event.key==='Enter') window.location.href='/Home/Shop?q='+this.value">
+                </div>
+
+                <div class="nav-actions">
+                    <a asp-controller="Home" asp-action="Profile" class="icon-btn" title="Account">
+                        <svg viewBox="0 0 24 24" class="svg-icon"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
+                    </a>
+                    <a asp-controller="Home" asp-action="Profile" asp-fragment="wishlist" class="icon-btn" title="Wishlist">
+                        <svg viewBox="0 0 24 24" class="svg-icon"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+                        <span class="badge-count wishlist-badge">0</span>
+                    </a>
+                    <button class="icon-btn" onclick="openCartDrawer()" title="Shopping Bag">
+                        <svg viewBox="0 0 24 24" class="svg-icon"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z" /></svg>
+                        <span class="badge-count cart-badge">0</span>
+                    </button>
+                </div>
+
+                <div class="lang-toggle-wrap eng" id="lang-toggle-wrap" onclick="toggleLanguage()">
+                    <div class="lang-toggle-pill"></div>
+                    <div class="lang-toggle-opt" id="opt-az">AZ</div>
+                    <div class="lang-toggle-opt active" id="opt-en">EN</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    @RenderBody()
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">Glow<span>Lab</span></div>
+                    <p style="font-size: 0.9rem; line-height: 1.6; color: #A09892;" data-i18n="footerDesc">
+                        GlowLab presents minimalist, premium cosmetics that highlight your skin's natural beauty.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footerCats">Categories</h4>
+                    <ul>
+                        <li><a href="/Home/Shop?cat=face-care">Face Care</a></li>
+                        <li><a href="/Home/Shop?cat=makeup">Makeup</a></li>
+                        <li><a href="/Home/Shop?cat=hair-care">Hair Care</a></li>
+                        <li><a href="/Home/Shop?cat=body-care">Body Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footerCustomer">Customer Care</h4>
+                    <ul>
+                        <li><a asp-controller="Home" asp-action="TrackOrder">Order Tracking</a></li>
+                        <li><a asp-controller="Home" asp-action="Contact">Shipping & Returns</a></li>
+                        <li><a asp-controller="Home" asp-action="SkinQuiz">Skin Type Quiz</a></li>
+                        <li><a asp-controller="Home" asp-action="Profile">My Orders & Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footerNewsletter">Join Newsletter</h4>
+                    <p style="font-size:0.85rem; color:#A09892;" data-i18n="newsletterSub">Be the first to receive exclusive offers.</p>
+                    <div style="display:flex; margin-top:10px;">
+                        <input type="email" placeholder="Your email address" style="padding:10px; border:none; border-radius:4px 0 0 4px; width:100%;">
+                        <button onclick="showToast('Thank you for subscribing!', '📬')" style="background:var(--accent-color); color:white; padding:0 18px; border-radius:0 4px 4px 0; font-weight:600;" data-i18n="joinBtn">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div data-i18n="rights">&copy; 2026 GlowLab Cosmetics. All rights reserved.</div>
+                <div>Baku, Azerbaijan | High-End Aesthetic Care</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer Modal -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3 style="font-family:var(--font-serif);" data-i18n="cartTitle">Your Shopping Bag</h3>
+            <button id="close-cart-btn" style="font-size:1.5rem;">&times;</button>
+        </div>
+        <div class="cart-body" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:700;">
+                <span data-i18n="cartTotal">Total:</span>
+                <span id="cart-total-price">0.00 AZN</span>
+            </div>
+            <a asp-controller="Home" asp-action="Checkout" class="btn-primary" style="width:100%; text-align:center; justify-content:center;" data-i18n="checkoutBtn">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <script src="~/js/app.js"></script>
+    <script>
+        function renderAllGrids() {
+        const track = document.getElementById('bestseller-carousel-track');
+        const lovedGrid = document.getElementById('loved-products-grid');
+
+        if (typeof glowLabData !== 'undefined' && glowLabData.products) {
+        const bestSellers = glowLabData.products.filter(p => p.topRated);
+        if (track) {
+        track.innerHTML = bestSellers.map(p => `<div class="carousel-item">${renderProductCard(p)}</div>`).join('');
+        }
+        if (lovedGrid) {
+        lovedGrid.innerHTML = glowLabData.products.filter(p => p.mostLoved).slice(0, 4).map(renderProductCard).join('');
+        }
+        }
+        }
+
+        document.addEventListener('DOMContentLoaded', renderAllGrids);
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+@{
+    ViewData["Title"] = "Smart Skin Quiz";
+}
+
+<style>
+    .quiz-card {
+        background: white;
+        max-width: 650px;
+        margin: 40px auto;
+        padding: 40px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--soft-border);
+    }
+
+    .quiz-opt {
+        padding: 16px 20px;
+        border: 1.5px solid var(--soft-border);
+        border-radius: var(--radius-sm);
+        margin-bottom: 12px;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+        .quiz-opt:hover {
+            border-color: var(--accent-color);
+            background-color: var(--bg-accent);
+        }
+
+    .step-progress {
+        height: 4px;
+        background: var(--soft-border);
+        border-radius: 2px;
+        margin-bottom: 30px;
+    }
+
+    .step-progress-fill {
+        height: 100%;
+        background: var(--accent-color);
+        width: 33%;
+        transition: var(--transition);
+    }
+</style>
+
+<main class="container">
+    <div class="quiz-card" id="quiz-box">
+        <div class="step-progress"><div class="step-progress-fill" id="progress"></div></div>
+
+        <div id="step-1">
+            <h2 style="font-family:var(--font-serif); margin-bottom:10px;">Question 1/3: How would you describe your skin?</h2>
+            <div class="quiz-opt" onclick="nextStep(2, 'Dry')">✨ Feels dry and tight</div>
+            <div class="quiz-opt" onclick="nextStep(2, 'Oily')">🌿 Prone to shine and excess oil</div>
+            <div class="quiz-opt" onclick="nextStep(2, 'All')">🌸 Combination or balanced</div>
+        </div>
+
+        <div id="step-2" style="display:none;">
+            <h2 style="font-family:var(--font-serif); margin-bottom:10px;">Question 2/3: What is your primary skin goal?</h2>
+            <div class="quiz-opt" onclick="nextStep(3)">💧 Deep hydration & moisture</div>
+            <div class="quiz-opt" onclick="nextStep(3)">✨ Radiance & glow enhancement</div>
+            <div class="quiz-opt" onclick="nextStep(3)">🌿 Pore refining & acne care</div>
+        </div>
+
+        <div id="step-3" style="display:none;">
+            <h2 style="font-family:var(--font-serif); margin-bottom:10px;">Question 3/3: Preferred texture?</h2>
+            <div class="quiz-opt" onclick="showResults()">Lightweight gels & serums</div>
+            <div class="quiz-opt" onclick="showResults()">Rich & nourishing creams</div>
+        </div>
+
+        <div id="results" style="display:none; text-align:center;">
+            <h2 style="font-family:var(--font-serif); font-size:2rem; margin-bottom:12px;">Your Curated Skincare Routine ✨</h2>
+            <div class="product-grid" id="recommended-grid" style="margin-top:20px;"></div>
+        </div>
+    </div>
+</main>
+
+<script>
+    let selectedSkinType = 'Dry';
+    function nextStep(step, skinType=null) {
+        if(skinType) selectedSkinType = skinType;
+        document.getElementById('step-1').style.display = 'none';
+        document.getElementById('step-2').style.display = 'none';
+        document.getElementById('step-3').style.display = 'none';
+        document.getElementById(`step-${step}`).style.display = 'block';
+        document.getElementById('progress').style.width = (step * 33) + '%';
+    }
+    function showResults() {
+        document.getElementById('step-3').style.display = 'none';
+        document.getElementById('results').style.display = 'block';
+        document.getElementById('progress').style.width = '100%';
+        const recs = glowLabData.products.filter(p => p.skinType === selectedSkinType || p.skinType === 'All');
+        document.getElementById('recommended-grid').innerHTML = recs.map(renderProductCard).join('');
+    }
+</script>

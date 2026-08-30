@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Track Order";
+}
+
+<style>
+    .stepper {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        position: relative;
+    }
+
+    .step-item {
+        text-align: center;
+        flex: 1;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .step-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--accent-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 8px;
+    }
+</style>
+
+<main class="container" style="max-width:700px; background:white; padding:40px; border-radius:var(--radius-md); margin-top:30px;">
+    <h1 style="font-family:var(--font-serif); text-align:center; margin-bottom:20px;">Live Order Tracking 📦</h1>
+    <div style="display:flex; gap:10px; margin-bottom:30px;">
+        <input type="text" value="GL-9482" style="flex:1; padding:10px; border:1px solid var(--soft-border);">
+        <button class="btn-primary">Search</button>
+    </div>
+    <div class="stepper">
+        <div class="step-item"><div class="step-icon">✓</div>Order Received</div>
+        <div class="step-item"><div class="step-icon">✓</div>Preparing</div>
+        <div class="step-item"><div class="step-icon">🚚</div>On the Way</div>
+        <div class="step-item"><div class="step-icon" style="background:var(--primary-color)">🏠</div>Delivered</div>
+    </div>
+</main>

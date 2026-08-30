@@ -1,0 +1,195 @@
+@{
+    ViewData["Title"] = "Shop Collection";
+}
+
+<style>
+    .catalog-layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 32px;
+        margin-top: 20px;
+    }
+
+    .filter-sidebar {
+        background: white;
+        padding: 24px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--soft-border);
+        height: fit-content;
+    }
+
+    .filter-group {
+        margin-bottom: 24px;
+    }
+
+    .filter-title {
+        font-weight: 600;
+        margin-bottom: 12px;
+        font-size: 0.95rem;
+        color: var(--primary-color);
+    }
+
+    .filter-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        cursor: pointer;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 40px;
+    }
+
+    .page-num {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 1px solid var(--soft-border);
+        cursor: pointer;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+        .page-num.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+</style>
+
+<main class="container">
+    <div class="section-header" style="text-align: center; justify-content: center; display: flex; flex-direction: column; align-items: center;">
+        <div>
+            <h1 class="section-title" data-i18n="navShop">Shop Collection</h1>
+            <p class="section-subtitle">Browse all premium beauty essentials with interactive galleries</p>
+        </div>
+    </div>
+
+    <div class="catalog-layout">
+        <aside class="filter-sidebar">
+            <div class="filter-group">
+                <div class="filter-title">Brands</div>
+                <label class="filter-option"><input type="checkbox" value="clinique" class="brand-filter" onchange="filterProducts()"> Clinique</label>
+                <label class="filter-option"><input type="checkbox" value="necessaire" class="brand-filter" onchange="filterProducts()"> Nécessaire</label>
+                <label class="filter-option"><input type="checkbox" value="chanel" class="brand-filter" onchange="filterProducts()"> Chanel</label>
+                <label class="filter-option"><input type="checkbox" value="glowlab-organics" class="brand-filter" onchange="filterProducts()"> GlowLab Organics</label>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Categories</div>
+                <label class="filter-option"><input type="checkbox" value="face-care" class="cat-filter" onchange="filterProducts()"> Face Care</label>
+                <label class="filter-option"><input type="checkbox" value="makeup" class="cat-filter" onchange="filterProducts()"> Makeup</label>
+                <label class="filter-option"><input type="checkbox" value="hair-care" class="cat-filter" onchange="filterProducts()"> Hair Care</label>
+                <label class="filter-option"><input type="checkbox" value="body-care" class="cat-filter" onchange="filterProducts()"> Body Care</label>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Skin Type</div>
+                <label class="filter-option"><input type="radio" name="skin" value="All" checked onchange="filterProducts()"> All Skin Types</label>
+                <label class="filter-option"><input type="radio" name="skin" value="Dry" onchange="filterProducts()"> Dry Skin</label>
+                <label class="filter-option"><input type="radio" name="skin" value="Oily" onchange="filterProducts()"> Oily Skin</label>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Sort By</div>
+                <select id="sort-select" class="nav-search-input" style="padding-left:14px; border-radius:8px;" onchange="filterProducts()">
+                    <option value="default">Most Popular</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="rating">Highest Rated</option>
+                </select>
+            </div>
+        </aside>
+
+        <div>
+            <div class="product-grid" id="catalog-grid"></div>
+            <div class="pagination" id="pagination-container"></div>
+        </div>
+    </div>
+</main>
+
+<script>
+    let currentPage = 1;
+    const itemsPerPage = 6;
+    let filteredList = [];
+
+    function filterProducts() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const searchQ = (urlParams.get('q') || '').toLowerCase();
+
+        const selectedBrands = Array.from(document.querySelectorAll('.brand-filter:checked')).map(cb => cb.value);
+        const selectedCats = Array.from(document.querySelectorAll('.cat-filter:checked')).map(cb => cb.value);
+        const skinType = document.querySelector('input[name="skin"]:checked').value;
+        const sort = document.getElementById('sort-select').value;
+
+        filteredList = glowLabData.products.filter(p => {
+            const matchesSearch = !searchQ || p.name.toLowerCase().includes(searchQ) || (p.brand && p.brand.toLowerCase().includes(searchQ));
+            const matchesBrand = selectedBrands.length === 0 || selectedBrands.includes(p.brandSlug);
+            const matchesCat = selectedCats.length === 0 || selectedCats.includes(p.categorySlug);
+            const matchesSkin = skinType === 'All' || p.skinType === skinType;
+            return matchesSearch && matchesBrand && matchesCat && matchesSkin;
+        });
+
+        if (sort === 'price-asc') filteredList.sort((a,b) => a.price - b.price);
+        if (sort === 'price-desc') filteredList.sort((a,b) => b.price - a.price);
+        if (sort === 'rating') filteredList.sort((a,b) => b.rating - a.rating);
+
+        currentPage = 1;
+        renderPaginatedProducts();
+    }
+
+    function renderPaginatedProducts() {
+        const grid = document.getElementById('catalog-grid');
+        const pagContainer = document.getElementById('pagination-container');
+
+        if (filteredList.length === 0) {
+            grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#888; padding:40px;">No matching products found.</p>';
+            pagContainer.innerHTML = '';
+            return;
+        }
+
+        const totalPages = Math.ceil(filteredList.length / itemsPerPage);
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const pageItems = filteredList.slice(startIndex, startIndex + itemsPerPage);
+
+        grid.innerHTML = pageItems.map(renderProductCard).join('');
+
+        let pagHtml = '';
+        for (let i = 1; i <= totalPages; i++) {
+            pagHtml += `<div class="page-num ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</div>`;
+        }
+        pagContainer.innerHTML = pagHtml;
+    }
+
+    function goToPage(page) {
+        currentPage = page;
+        renderPaginatedProducts();
+        window.scrollTo({ top: 200, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const cat = urlParams.get('cat');
+        const brand = urlParams.get('brand');
+
+        if (cat) {
+            const cb = document.querySelector(`.cat-filter[value="${cat}"]`);
+            if (cb) cb.checked = true;
+        }
+        if (brand) {
+            const cb = document.querySelector(`.brand-filter[value="${brand}"]`);
+            if (cb) cb.checked = true;
+        }
+
+        filterProducts();
+    });
+</script>
